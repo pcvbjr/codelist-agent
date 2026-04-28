@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>{{ s.persona_key }} — <span class="outcome-{{ s.outcome }}">{{ s.outcome }}</span></h1>
+<button onclick="replay()">Replay</button>
+<button onclick="showAll()">Show all</button>
+
+<div id="transcript">
+{% for turn in s.transcript %}
+  <div class="turn" data-turn="{{ loop.index0 }}">
+    <div class="persona"><b>{{ s.persona_key }}:</b>
+      <span>{{ turn.persona }}</span>
+    </div>
+    {% if turn.advisor %}
+    <div class="advisor"><b>advisor:</b>
+      <span>{{ turn.advisor }}</span>
+    </div>
+    {% endif %}
+  </div>
+{% endfor %}
+</div>
+
+<h2>Tool events</h2>
+<pre>{{ s.tool_events | tojson(indent=2) }}</pre>
+
+<script>
+function showAll() {
+  document.querySelectorAll("#transcript .turn").forEach(d => d.style.display = "block");
+}
+function replay() {
+  const divs = document.querySelectorAll("#transcript .turn");
+  divs.forEach(d => d.style.display = "none");
+  let i = 0;
+  (function step() {
+    if (i >= divs.length) return;
+    divs[i].style.display = "block";
+    divs[i].scrollIntoView({behavior: "smooth", block: "nearest"});
+    i++;
+    setTimeout(step, 1500);
+  })();
+}
+</script>
+{% endblock %}

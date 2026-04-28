@@ -1,0 +1,32 @@
+{
+  "diabetes": {
+    "run_id": "diabetes-bd41610c",
+    "autoresearch_test_f1": 0.7876664330763841,
+    "autoresearch_test_precision": 0.728451069345431,
+    "autoresearch_test_recall": 0.8573607932875668,
+    "prior_best_f1": 0.75,
+    "delta": 0.037666433076384065,
+    "num_iterations": 6,
+    "final_pattern_count": 15
+  },
+  "afib": {
+    "run_id": "afib-ee84893c",
+    "autoresearch_test_f1": 0.8474862695395015,
+    "autoresearch_test_precision": 0.8616838487972509,
+    "autoresearch_test_recall": 0.8337489609310058,
+    "prior_best_f1": 0.84,
+    "delta": 0.007486269539501489,
+    "num_iterations": 3,
+    "final_pattern_count": 12
+  },
+  "ckd": {
+    "run_id": "ckd-5971aa04",
+    "autoresearch_test_f1": 0.7217261904761905,
+    "autoresearch_test_precision": 0.6607629427792916,
+    "autoresearch_test_recall": 0.7950819672131147,
+    "prior_best_f1": 0.57,
+    "delta": 0.15172619047619051,
+    "num_iterations": 3,
+    "final_pattern_count": 17
+  }
+}

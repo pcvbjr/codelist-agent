@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Sessions</h1>
+{% if not sessions %}
+<p><em>No sessions yet. Run <code>python -m scripts.run_canonical_sequence</code>.</em></p>
+{% endif %}
+<table>
+  <thead>
+    <tr><th>#</th><th>Persona</th><th>Outcome</th><th>Turns</th><th>Tool calls</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for s in sessions %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ s.persona_key }}</td>
+      <td class="outcome-{{ s.outcome }}">{{ s.outcome }}</td>
+      <td>{{ s.transcript|length }}</td>
+      <td>{{ s.tool_events|selectattr('role', 'equalto', 'tool_call')|list|length }}</td>
+      <td><a href="/session/{{ s.session_id }}">open</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

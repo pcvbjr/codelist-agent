@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Registry</h1>
+{% if not codelists %}
+<p><em>Registry is empty. Run <code>python -m scripts.run_canonical_sequence</code>.</em></p>
+{% endif %}
+<table>
+  <thead>
+    <tr>
+      <th>Label</th><th>Intent</th><th>Created by</th><th>Parent</th>
+      <th>Test F1</th><th>Precision</th><th>Recall</th><th>Run</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c in codelists %}
+    <tr>
+      <td>{{ c.concept_label }}</td>
+      <td>{{ c.medical_intent }}</td>
+      <td>{{ c.created_by_persona }}</td>
+      <td>{{ c.parent_id or "—" }}</td>
+      <td>{{ "%.3f"|format(c.test_f1) }}</td>
+      <td>{{ "%.3f"|format(c.test_precision) }}</td>
+      <td>{{ "%.3f"|format(c.test_recall) }}</td>
+      <td><a href="/autoresearch/{{ c.autoresearch_run_id }}">{{ c.autoresearch_run_id[:12] }}</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,72 @@
+body {
+  font-family: -apple-system, system-ui, sans-serif;
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  color: #222;
+  line-height: 1.5;
+}
+
+nav {
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+nav a {
+  margin-right: 1rem;
+  text-decoration: none;
+  color: #0055aa;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 6px 10px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+th {
+  background: #f5f5f5;
+}
+
+.outcome-satisfied { color: #2a7a2a; }
+.outcome-abandoned { color: #a02020; }
+.outcome-turn_limit { color: #888; }
+
+.turn {
+  border-left: 3px solid #ccc;
+  margin: 0.75rem 0;
+  padding: 0.4rem 0.75rem;
+}
+
+.persona {
+  border-left: 3px solid #0055aa;
+  padding-left: 0.5rem;
+}
+
+.advisor {
+  border-left: 3px solid #2a7a2a;
+  padding-left: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+pre {
+  background: #f7f7f7;
+  padding: 0.75rem;
+  font-size: 0.85rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  border: 1px solid #e0e0e0;
+}
+
+button {
+  margin: 0.5rem 0.25rem;
+  padding: 4px 12px;
+}

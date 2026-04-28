@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Autoresearch run {{ run_id }}</h1>
+<h2>Summary</h2>
+<table class="summary">
+  <tr><th>Concept</th><td>{{ summary.concept_key }}</td></tr>
+  <tr><th>Medical intent</th><td>{{ summary.medical_intent }}</td></tr>
+  <tr><th>Test F1</th><td>{{ "%.3f"|format(summary.test_f1) }}</td></tr>
+  <tr><th>Test precision</th><td>{{ "%.3f"|format(summary.test_precision) }}</td></tr>
+  <tr><th>Test recall</th><td>{{ "%.3f"|format(summary.test_recall) }}</td></tr>
+  <tr><th>Iterations</th><td>{{ summary.iterations|length }}</td></tr>
+</table>
+
+<h2>Final patterns</h2>
+<pre>{% for p in summary.final_patterns %}{{ p }}
+{% endfor %}</pre>
+
+<h2>Iteration log</h2>
+<pre>{{ tsv }}</pre>
+{% endblock %}
